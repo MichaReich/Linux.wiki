@@ -1,1 +1,0 @@
-Debian Linux Infos
