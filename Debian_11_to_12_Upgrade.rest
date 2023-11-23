@@ -1,24 +1,25 @@
+```
 # Debian_11_to_12_Upgrade / Proxmox
 
 
 ### Upgrade Proxmox ###
 
-# update to lastest version ##
+# update to lastest version
 apt update
 apt dist-upgrade 
 
-# run check before update ##
+# run check before update
 pve7to8
 
-# update Debian base Repositories ##
+# update Debian base Repositories
 sed -i 's/bullseye/bookworm/g' /etc/apt/sources.list
 
-# replace Proxmox Repository ##
+# replace Proxmox Repository
 nano /etc/apt/sources.list.d/pve-enterprise.list
 
 deb http://download.proxmox.com/debian/pve bookworm pve-no-subscription
 
-# update to Proxmox 8 ##
+# update to Proxmox 8
 apt update && apt dist-upgrade -y
 
 ######################################################################################
@@ -32,12 +33,12 @@ apt update && apt dist-upgrade -y
 apt update
 sudo apt-mark showhold
 
-## update to lastest version ##
+# update to lastest version #
 apt update
 apt full-upgrade -y
 shutdown -r now
 
-# update Debian base Repositories ##
+# update Debian base Repositories #
 cat /etc/apt/sources.list
 cp /etc/apt/sources.list /etc/apt/sources.list.bak
 sed -i 's/bullseye/bookworm/gc' /etc/apt/sources.list
@@ -47,7 +48,7 @@ apt update | grep -i bullseye
 # check again, if other sources exist while "apt update"
 apt update
 
-# update to Debian 12 ##
+# update to Debian 12 #
 apt update && apt full-upgrade -y
 shutdown -r now
 
@@ -79,3 +80,4 @@ deb-src http://debian.inf.tu-dresden.de/debian/ bookworm-updates main contrib no
 # For information about how to configure apt package sources,
 # see the sources.list(5) manual.
 micha@debianfreshinstall:~$ 
+```
