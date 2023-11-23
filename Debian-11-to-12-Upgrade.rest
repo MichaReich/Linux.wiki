@@ -1,64 +1,81 @@
 ```
 # Debian_11_to_12_Upgrade / Proxmox
 
+## Upgrade Proxmox
 
-### Upgrade Proxmox ###
-
-## update to lastest version
+### update to lastest version
 apt update
-apt dist-upgrade 
+apt full-upgrade
 
-# run check before update
+### run check before update
 pve7to8
 
-# update Debian base Repositories
+### update Debian base Repositories
+cat /etc/apt/sources.list
 sed -i 's/bullseye/bookworm/g' /etc/apt/sources.list
+cat /etc/apt/sources.list
 
-# replace Proxmox Repository
+### replace Proxmox Repository
 nano /etc/apt/sources.list.d/pve-enterprise.list
 
 deb http://download.proxmox.com/debian/pve bookworm pve-no-subscription
 
-# update to Proxmox 8
-apt update && apt dist-upgrade -y
+### update to Proxmox 8
+apt update
+apt dist-upgrade
+shutdown -r now
+
+### after reboot check the current version
+cat /etc/debian_version
+
+### add non-free non-free-firmware in /etc/apt/sources.list, see also example sources list below 
+
+### Check / Upgrade Proxmox to newest status
+apt update
+apt full-upgrade
 
 ######################################################################################
 
 # Debian_11_to_12_Upgrade normal
 
-### Upgrade Debian 11 ###
+## Upgrade Debian 11 to newest status
 
-# check if packages a "hold back" , if yes, see another docu
-
+### check if packages a "hold back" , if yes, see another docu
 apt update
 sudo apt-mark showhold
 
-# update to lastest version #
+### update to lastest version
 apt update
-apt full-upgrade -y
+apt full-upgrade
 shutdown -r now
 
-# update Debian base Repositories #
+### update Debian base Repositories
 cat /etc/apt/sources.list
 cp /etc/apt/sources.list /etc/apt/sources.list.bak
 sed -i 's/bullseye/bookworm/gc' /etc/apt/sources.list
 cat /etc/apt/sources.list
 apt update | grep -i bullseye
 
-# check again, if other sources exist while "apt update"
+### check again, if other sources exist while "apt update"
 apt update
 
-# update to Debian 12 #
-apt update && apt full-upgrade -y
+### update to Debian 12 #
+apt update
+apt full-upgrade
 shutdown -r now
 
+### after reboot check the current version
 cat /etc/debian_version
-add non-free non-free-firmware in /etc/apt/sources.list
-apt update && apt full-upgrade -y
+
+### add non-free non-free-firmware in /etc/apt/sources.list, see also example sources list below 
+
+### Check / Upgrade Debian 12 to newest status
+apt update
+apt full-upgrade
 
 ######################################################################################
 
-example sources list in a fresh installed bookworm
+## example sources list in a fresh installed bookworm
 
 micha@debianfreshinstall:~$ cat /etc/apt/sources.list
 #deb cdrom:[Debian GNU/Linux 12.2.0 _Bookworm_ - Official amd64 NETINST with firmware 20231007-10:28]/ bookworm main non-free-firmware
