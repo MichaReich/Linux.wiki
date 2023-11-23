@@ -1,1 +1,1 @@
-Welcome to the Linux_Base_Micha wiki!
+Hier kommt noch was :-)
