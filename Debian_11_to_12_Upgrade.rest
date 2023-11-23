@@ -4,7 +4,7 @@
 
 ### Upgrade Proxmox ###
 
-# update to lastest version
+## update to lastest version
 apt update
 apt dist-upgrade 
 
